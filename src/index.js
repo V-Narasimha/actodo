@@ -1,17 +1,33 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+import { useState } from 'react';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import './index.css';
 import App from './App';
-import reportWebVitals from './reportWebVitals';
+import Login from './Components/Login';
+import Signup from './Components/Signup';
+function Userdata(){
+      const [user,setuser]=useState([
+        {
+          name:"naveen",
+          password:"123"
+        }
+      ])
+  
+  return(
+    <BrowserRouter>
+    <Routes>
+      <Route path='/' element={<Login user={user} setuser={setuser}/>}></Route>
+      <Route path='/signup' element={<Signup user={user} setuser={setuser}/>}></Route>
+      <Route path='/app' element={<App/>}></Route>
+    </Routes>
+    </BrowserRouter>
+  )
+}
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
+ <div>
+  <Userdata/>
+ </div>
 );
-
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
-reportWebVitals();
